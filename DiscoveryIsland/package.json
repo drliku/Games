@@ -1,0 +1,30 @@
+{
+  "name": "discovery-island",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "The Brain Maze — Discovery Island (Phase 1)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:share": "tsc --noEmit && vite build --mode share --outDir dist-share && node tools/encode-b64.mjs dist-share/assets",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "optimize:character": "node tools/optimize-model.mjs source-assets/coral_sprite_source.glb public/assets/character/coral_sprite.glb --color 2048 --normal 1024 --roughness 0.75",
+    "optimize:ranch": "node tools/optimize-ranch.mjs",
+    "optimize:folder": "node tools/optimize-folder.mjs"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.1.0",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.1.0",
+    "@types/three": "^0.170.0",
+    "meshoptimizer": "^0.22.0",
+    "sharp": "^0.35.5",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10"
+  }
+}

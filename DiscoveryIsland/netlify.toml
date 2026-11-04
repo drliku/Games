@@ -1,0 +1,13 @@
+# Netlify: build the Vite app and serve the static output.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# 3D models and textures never change between builds of the same file name.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
