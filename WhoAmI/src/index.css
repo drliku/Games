@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* The Brain Maze palette: coral (#f37064) and navy (#243056) from the logo.
+   Semantic color tokens — swapped wholesale in dark mode. */
+:root {
+  --c-bg: #fbf7f5;
+  --c-surface: #ffffff;
+  --c-surface-2: #f6eeea;
+  --c-ink: #243056;
+  /* Headings and key labels: navy in light mode, the logo's coral in dark mode. */
+  --c-heading: #243056;
+  --c-muted: #5b6380;
+  --c-faint: #9197ac;
+  --c-line: #ebe0db;
+  --c-accent: #f37064;
+  --c-accent-soft: #fde8e4;
+  --c-accent-ink: #b63f33;
+  /* Text on a solid coral fill: the logo's navy, in both themes. */
+  --c-on-accent: #243056;
+  --c-success: #1f8a5b;
+  --c-success-soft: #e2f4ea;
+  --c-danger: #b42318;
+  --c-danger-soft: #fde8e6;
+  --shadow-card: 0 1px 2px rgb(36 48 86 / 0.05), 0 8px 32px -12px rgb(36 48 86 / 0.18);
+  color-scheme: light;
+}
+
+.dark {
+  --c-bg: #141a30;
+  --c-surface: #1c2441;
+  --c-surface-2: #252e50;
+  --c-ink: #ffffff;
+  --c-heading: #f37064;
+  --c-muted: #c9cede;
+  --c-faint: #7d849d;
+  --c-line: #303a61;
+  --c-accent: #f37064;
+  --c-accent-soft: #3b2c45;
+  --c-accent-ink: #ff9b8f;
+  --c-on-accent: #243056;
+  --c-success: #5cc48a;
+  --c-success-soft: #1b3936;
+  --c-danger: #ff8a80;
+  --c-danger-soft: #45273b;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 40px -12px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+@theme {
+  /* Saira's squared, rounded letterforms echo The Brain Maze wordmark. */
+  --font-display: "Saira", "Bahnschrift", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-on-accent: var(--c-on-accent);
+  --color-heading: var(--c-heading);
+
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-faint: var(--c-faint);
+  --color-line: var(--c-line);
+  --color-accent: var(--c-accent);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-accent-ink: var(--c-accent-ink);
+  --color-success: var(--c-success);
+  --color-success-soft: var(--c-success-soft);
+  --color-danger: var(--c-danger);
+  --color-danger-soft: var(--c-danger-soft);
+
+  --shadow-card: var(--shadow-card);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    min-height: 100dvh;
+    transition: background-color 250ms ease, color 250ms ease;
+  }
+  ::selection {
+    background: var(--c-accent-soft);
+    color: var(--c-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 3px;
+    border-radius: 12px;
+  }
+}
+
+/* Unlayered on purpose: hosts such as Claude Artifacts inject their own unlayered
+   reset (body font, color, background), which would otherwise beat the layered
+   rules above and leave inherited text black on a white page. */
+html body {
+  background-color: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+}
+:root.dark {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* Image loading shimmer */
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+.shimmer {
+  background: linear-gradient(90deg, var(--c-surface-2) 25%, var(--c-line) 50%, var(--c-surface-2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+.paper-grain {
+  background-image: radial-gradient(circle at 1px 1px, rgb(243 112 100 / 0.1) 1px, transparent 0);
+  background-size: 22px 22px;
+}

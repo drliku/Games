@@ -1,0 +1,27 @@
+{
+  "name": "mystery-lab",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Mystery Lab: a science puzzle game by The Brain Maze",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "build:single": "node scripts/build-single.mjs",
+    "check:levels": "tsx scripts/check-light.ts && tsx scripts/check-magnet.ts && tsx scripts/check-water.ts && tsx scripts/check-circuit.ts"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.0",
+    "tsx": "^4.19.0"
+  }
+}

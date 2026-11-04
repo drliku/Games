@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  :root.dark {
+    color-scheme: dark;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased dark:bg-paper-dark dark:text-ink-dark;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-paper dark:ring-accent-dark dark:ring-offset-paper-dark;
+  }
+  ::selection {
+    @apply bg-accent-soft text-ink;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 font-display text-lg font-semibold uppercase tracking-wide text-ink shadow-soft transition
+      hover:bg-accent-deep active:scale-[0.98] dark:text-paper-dark dark:hover:bg-accent-dark;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-ink-soft transition
+      hover:bg-black/5 hover:text-ink dark:text-ink-softdark dark:hover:bg-white/10 dark:hover:text-ink-dark;
+  }
+  .kbd {
+    @apply inline-flex min-w-[1.6rem] items-center justify-center rounded-md border border-line bg-card px-1.5 py-0.5 font-sans text-xs font-medium text-ink-soft
+      dark:border-line-dark dark:bg-card-dark dark:text-ink-softdark;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

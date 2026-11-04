@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Brain';
+  src: url('./assets/fonts/Brain.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #10162b;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  letter-spacing: 0.02em;
+}
+
+canvas {
+  display: block;
+}
+
+input[type='range'] {
+  height: 4px;
+  accent-color: #f37064;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(243, 112, 100, 0.45);
+  border-radius: 2px;
+}

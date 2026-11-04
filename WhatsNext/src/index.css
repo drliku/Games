@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  :root.dark {
+    color-scheme: dark;
+  }
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+  body {
+    @apply bg-paper text-ink antialiased font-sans transition-colors duration-300 dark:bg-charcoal dark:text-zinc-100;
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-paper dark:ring-accent-dark dark:ring-offset-charcoal;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-zinc-200 bg-white shadow-soft dark:border-zinc-700/70 dark:bg-zinc-800/60;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-7 py-3.5 font-display text-base font-bold uppercase tracking-wide text-ink shadow-soft transition hover:bg-ink hover:text-white active:scale-[0.98] dark:bg-accent dark:text-charcoal dark:hover:bg-white dark:hover:text-ink;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-zinc-200 bg-white/70 px-3 py-2 text-sm font-medium text-zinc-700 transition hover:border-zinc-300 hover:text-ink dark:border-zinc-700 dark:bg-zinc-800/60 dark:text-zinc-300 dark:hover:border-zinc-500 dark:hover:text-white;
+  }
+}

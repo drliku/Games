@@ -1,0 +1,22 @@
+<title>Chess Academy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<script>
+  // Apply the saved (or system) theme before first paint.
+  (function () {
+    try {
+      var root = document.documentElement;
+      var host = root.getAttribute("data-theme");
+      var s = {};
+      try { s = JSON.parse(localStorage.getItem("chess-academy:settings") || "{}").state || {}; } catch (e) {}
+      var t = s.theme || "system";
+      var dark = t === "dark" || (t === "system" && (host ? host === "dark" : matchMedia("(prefers-color-scheme: dark)").matches));
+      root.dataset.theme = dark ? "dark" : "light";
+      if (s.animations === "on" || s.animations === "off") root.dataset.motion = s.animations;
+    } catch (e) {}
+  })();
+</script>
+<div id="root"></div>
+<script type="module" src="./main.tsx"></script>

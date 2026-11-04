@@ -1,0 +1,667 @@
+/* Games directory, styled after thebrainmaze.info and the Simulations directory.
+   Everything in part 1 is scoped under .game-directory so it can sit inside the
+   live site's templates without clashing with its classes (.post, .container…).
+   Part 2 is a copy of the site's header/footer, for previewing only. */
+
+/* =====================================================================
+   1. Games directory (keep this on the live Games page)
+   ===================================================================== */
+
+.game-directory {
+  /* The Brain Maze palette (values taken from the site's stylesheets) */
+  --navy: #304169;
+  --navy-deep: #1e2a47;
+  --coral: #f78677;
+  --coral-hover: #e67566;
+  --blush: #fdf2f0;
+  --mist: #f0f3fa;
+  --muted: #6b7c9e;
+  --faint: #a8a8a8;
+  --white: #ffffff;
+
+  --radius: 14px;
+  --shadow: 0 4px 15px rgba(48, 65, 105, 0.1);
+  --shadow-hover: 0 8px 25px rgba(48, 65, 105, 0.15);
+
+  font-family: "Poppins", system-ui, sans-serif;
+  color: var(--navy);
+  background: var(--white);
+}
+.game-directory *,
+.game-directory *::before,
+.game-directory *::after { box-sizing: border-box; }
+
+.game-directory .wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 30px;
+}
+
+.game-directory .visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.game-directory a:focus-visible,
+.game-directory button:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
+}
+
+/* ---------- Hero (same dark gradient as the site's simulator pages) ---------- */
+.game-directory .hero {
+  padding: 64px 0 56px;
+  color: var(--white);
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+}
+.game-directory .hero .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+.game-directory .eyebrow {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--coral);
+}
+.game-directory .hero h1 {
+  margin: 0 0 16px;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--white);
+}
+.game-directory .hero .subtitle {
+  margin: 0;
+  max-width: 540px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.game-directory .stats { display: flex; gap: 10px; flex-shrink: 0; }
+.game-directory .stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 18px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+}
+.game-directory .stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--coral);
+}
+.game-directory .stat-icon svg { width: 22px; height: 22px; }
+.game-directory .stat-n { display: block; font-size: 22px; font-weight: 700; line-height: 1.2; }
+.game-directory .stat-label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ---------- Toolbar: game count + search ---------- */
+.game-directory .toolbar {
+  position: sticky;
+  top: 110px; /* sits just under the site's fixed header */
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--blush);
+  box-shadow: 0 4px 15px rgba(48, 65, 105, 0.06);
+  backdrop-filter: blur(6px);
+}
+.game-directory .toolbar .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.game-directory .showing {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.game-directory .showing b { color: var(--navy); }
+
+.game-directory .search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 16px;
+  background: var(--white);
+  border: 2px solid var(--mist);
+  border-radius: 20px;
+  transition: border-color 0.2s;
+}
+.game-directory .search:focus-within { border-color: var(--coral); }
+.game-directory .search svg { width: 18px; height: 18px; flex: none; color: var(--coral); }
+.game-directory .search input {
+  width: 220px;
+  font: 400 14px "Poppins", system-ui, sans-serif;
+  color: var(--navy);
+  background: transparent;
+  border: 0;
+  outline: none;
+}
+.game-directory .search input::placeholder { color: #999; }
+
+/* ---------- Grid ---------- */
+.game-directory main.wrap { padding-top: 48px; padding-bottom: 8px; }
+
+.game-directory .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+/* ---------- Game cards (the site's article card) ---------- */
+.game-directory .game { display: flex; }
+.game-directory .game[hidden] { display: none; }
+.game-directory .game-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.game-directory .game-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+
+.game-directory .thumb,
+.game-directory .guide-art {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--coral) 100%);
+}
+.game-directory .thumb svg,
+.game-directory .guide-art svg { display: block; width: 100%; height: 100%; }
+.game-directory .thumb.is-soon svg { filter: saturate(0.55); }
+
+/* Hover preview: the gameplay clip fades in over the thumbnail, with a thin coral bar timing the 10 s loop */
+.game-directory .thumb .preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--navy-deep);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.game-directory .thumb .preview-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--coral);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.game-directory .thumb.is-previewing .preview { opacity: 1; }
+.game-directory .thumb.is-previewing .preview-bar { animation: preview-progress 10s linear infinite; }
+@keyframes preview-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.game-directory .thumb-fallback { display: grid; place-items: center; height: 100%; color: var(--white); }
+.game-directory .thumb-fallback .pad-icon { width: 64px; height: 64px; }
+
+.game-directory .game-body { display: flex; flex-direction: column; flex: 1; gap: 10px; padding: 20px; }
+.game-directory .game h3 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35; }
+.game-directory .game h3 a { color: inherit; text-decoration: none; transition: color 0.2s; }
+.game-directory .game h3 a:hover,
+.game-directory .game-card:has(a.thumb:hover) h3 a { color: var(--coral); }
+.game-directory .game-body > p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.game-directory .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.game-directory .tags li {
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--mist);
+  border-radius: 50px;
+}
+
+.game-directory .game-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+/* Pill buttons: coral "Play", outlined "How to play", dashed "Coming soon" */
+.game-directory .play,
+.game-directory .guide-btn,
+.game-directory .soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  font: 700 12px "Poppins", system-ui, sans-serif;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 50px;
+}
+.game-directory .play,
+.game-directory .soon { margin-left: auto; }
+.game-directory .play {
+  padding-left: 16px;
+  color: var(--white);
+  background: var(--coral);
+  border: 2px solid var(--coral);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+.game-directory .play:hover { background: var(--navy); border-color: var(--navy); }
+.game-directory .play svg { width: 14px; height: 14px; transition: transform 0.2s; }
+.game-directory .play:hover svg { transform: scale(1.15); }
+.game-directory .soon {
+  color: var(--faint);
+  background: var(--white);
+  border: 2px dashed #d8dce6;
+}
+.game-directory .guide-btn {
+  padding-left: 14px;
+  color: var(--navy);
+  background: var(--white);
+  border: 2px solid var(--mist);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.game-directory .guide-btn:hover { color: var(--coral); border-color: var(--coral); }
+.game-directory .guide-btn svg { width: 16px; height: 16px; }
+
+/* ---------- "How to play" window ---------- */
+.game-directory .guide {
+  width: min(560px, calc(100% - 32px));
+  max-height: calc(100% - 48px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--navy);
+  background: var(--white);
+  box-shadow: 0 24px 60px rgba(30, 42, 71, 0.35);
+  overflow: hidden;
+}
+.game-directory .guide[open] { display: flex; }
+.game-directory .guide::backdrop { background: rgba(30, 42, 71, 0.6); }
+.game-directory .guide-panel { position: relative; display: flex; flex-direction: column; width: 100%; min-height: 0; }
+.game-directory .guide-art { flex: none; aspect-ratio: auto; height: 170px; }
+.game-directory .guide-art svg { height: 170px; }
+.game-directory .guide-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: var(--navy);
+  background: rgba(255, 255, 255, 0.92);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.game-directory .guide-close:hover { color: var(--white); background: var(--coral); }
+.game-directory .guide-close svg { width: 18px; height: 18px; }
+.game-directory .guide-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 22px 26px 8px; }
+.game-directory .guide h2 { margin: 0 0 4px; font-size: 24px; font-weight: 700; line-height: 1.25; }
+.game-directory .guide h3 {
+  margin: 18px 0 8px;
+  padding-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--coral);
+  border-bottom: 2px solid var(--mist);
+}
+.game-directory .guide p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--muted); }
+.game-directory .guide-steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.game-directory .guide-steps li {
+  position: relative;
+  padding: 6px 0 6px 38px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  counter-increment: step;
+}
+.game-directory .guide-steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 6px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--coral);
+  border-radius: 50%;
+}
+.game-directory .guide-steps b { font-weight: 600; color: var(--navy); }
+.game-directory .guide kbd {
+  display: inline-block;
+  min-width: 22px;
+  padding: 0 6px;
+  font: 600 12px/20px "Poppins", system-ui, sans-serif;
+  text-align: center;
+  color: var(--navy);
+  background: var(--mist);
+  border-radius: 5px;
+  box-shadow: inset 0 -2px 0 rgba(48, 65, 105, 0.15);
+}
+.game-directory .guide-foot { flex: none; display: flex; padding: 14px 26px 22px; }
+.game-directory .guide-foot .play,
+.game-directory .guide-foot .soon { margin-left: 0; }
+
+/* ---------- Empty directory (the site's dashed placeholder) ---------- */
+.game-directory .coming-soon {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  background: var(--blush);
+  border: 2px dashed var(--coral);
+  border-radius: 8px;
+}
+.game-directory .coming-soon .pad-icon { width: 32px; height: 32px; flex: none; color: var(--coral); }
+.game-directory .coming-soon strong { display: block; font-size: 16px; font-weight: 700; }
+.game-directory .coming-soon span { font-size: 14px; color: var(--muted); }
+
+.game-directory .empty-search { padding: 24px 0 48px; font-size: 16px; text-align: center; color: var(--muted); }
+.game-directory .empty-search[hidden] { display: none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .game-directory .hero .wrap { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 960px) {
+  .game-directory .toolbar { position: static; }
+}
+@media (max-width: 768px) {
+  .game-directory .wrap { padding: 0 16px; }
+  .game-directory .hero { padding: 44px 0 40px; }
+  .game-directory .hero h1 { font-size: 30px; }
+  .game-directory .hero .subtitle { font-size: 16px; }
+  .game-directory .stats { width: 100%; }
+  .game-directory .stat { flex: 1; padding: 12px; }
+  .game-directory .search { width: 100%; }
+  .game-directory .search input { width: 100%; }
+  .game-directory main.wrap { padding-top: 32px; }
+  .game-directory .grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .game-directory .hero h1 { font-size: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-directory .game-card,
+  .game-directory .play,
+  .game-directory .play svg { transition: none; }
+  .game-directory .game-card:hover { transform: none; }
+}
+
+/* =====================================================================
+   2. Site chrome: utility bar, header, nav and footer — PREVIEW ONLY.
+   Mirrors thebrainmaze.info's index.css / footer.css so the directory
+   previews as it will look on the site. The live site already ships these
+   styles, so delete this part when the page goes onto the site.
+   ===================================================================== */
+
+body {
+  margin: 0;
+  font-family: "Poppins", system-ui, sans-serif;
+  color: #304169;
+  background: #fff;
+}
+
+/* Links to the rest of the site are disabled in this preview (no href),
+   so they keep their colour and show no pointer on hover. */
+.utility-bar a:not([href]):hover { color: rgba(255, 255, 255, 0.85); }
+.site--header .navigation ul li a:not([href]):hover,
+.mobile--nav ul li a:not([href]):hover { color: #304169; }
+.site--header .navigation ul li.nav-simulators > a:not([href]):hover { color: #e74c3c; }
+.footer-column a:not([href]):hover { color: rgba(255, 255, 255, 0.7); }
+.footer-bottom a:not([href]):hover { color: rgba(255, 255, 255, 0.5); }
+a:not([href]) { cursor: default; }
+
+/* ---------- Utility bar ---------- */
+.utility-bar {
+  height: 35px;
+  background-color: #304169;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10000;
+  box-sizing: border-box;
+}
+.utility-bar a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-size: 12px;
+  transition: color 0.2s ease;
+}
+.utility-bar a:hover { color: #fff; }
+.utility-bar__left,
+.utility-bar__right { display: flex; align-items: center; gap: 8px; }
+.utility-bar__left a:not(:last-child)::after,
+.utility-bar__right a:not(:last-child)::after {
+  content: "\2022";
+  margin-left: 8px;
+  color: rgba(255, 255, 255, 0.4);
+}
+.utility-bar a .short { display: none; }
+
+/* ---------- Header ---------- */
+.site--header {
+  height: 75px;
+  border-bottom: 1px solid #fdf2f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  position: fixed;
+  top: 35px;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+  background-color: #fff;
+  box-sizing: border-box;
+}
+.site--header .logo { width: 15%; flex-shrink: 0; }
+.site--header .logo img { height: 40px; display: block; }
+.site--header .navigation { flex: 1; min-width: 0; }
+.site--header .actions { width: 15%; flex-shrink: 0; }
+
+.site--header .navigation ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  white-space: nowrap;
+}
+.site--header .navigation ul li { position: relative; }
+.site--header .navigation ul li:not(:last-child)::after {
+  content: "|";
+  color: #d0d5dc;
+  margin: 0 16px;
+  font-weight: 300;
+}
+.site--header .navigation ul li a {
+  color: #304169;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 26px 4px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+.site--header .navigation ul li a:hover { color: #f78677; }
+
+.site--header .navigation ul li.nav-simulators > a {
+  color: #e74c3c;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.site--header .navigation ul li.nav-simulators > a:hover { color: #c0392b; }
+
+.site--header ~ .clearfix { height: 110px; }
+
+/* ---------- Mobile category bar ---------- */
+.mobile--nav { display: none; }
+
+@media (max-width: 1180px) {
+  .site--header .navigation ul li:not(:last-child)::after { margin: 0 10px; }
+}
+
+@media (max-width: 960px) {
+  .utility-bar { height: 30px; padding: 0 10px; }
+  .utility-bar a { font-size: 11px; white-space: nowrap; }
+  .utility-bar a .full { display: none; }
+  .utility-bar a .short { display: inline; }
+  .utility-bar__left, .utility-bar__right { gap: 4px; }
+  .utility-bar__left a:not(:last-child)::after,
+  .utility-bar__right a:not(:last-child)::after { margin-left: 4px; }
+
+  .site--header { top: 30px; height: 50px; }
+  .site--header .navigation, .site--header .actions { display: none; }
+  .site--header .logo { width: 100%; text-align: center; }
+  .site--header .logo img { height: 30px; display: inline-block; }
+  .site--header ~ .clearfix { height: 125px; }
+
+  .mobile--nav {
+    display: block;
+    position: fixed;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    overflow-x: auto;
+    z-index: 9998;
+    background: #fdf2f0;
+  }
+  .mobile--nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 8px 15px;
+    display: flex;
+    white-space: nowrap;
+  }
+  .mobile--nav ul li:not(:last-child)::after {
+    content: "|";
+    color: #d0d5dc;
+    margin: 0 8px;
+    font-weight: 300;
+  }
+  .mobile--nav ul li a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 2px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #304169;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+  }
+  .mobile--nav ul li.nav-simulator-mobile a { color: #e74c3c; }
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: #304169;
+  color: #fff;
+  padding: 60px 0 0;
+  margin-top: 60px;
+}
+.site-footer .container { max-width: 1200px; margin: 0 auto; padding: 0 30px; }
+.footer-main {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 50px;
+  padding-bottom: 50px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.footer-brand { max-width: 300px; }
+.footer-brand .footer-logo { margin-bottom: 20px; }
+.footer-brand .footer-logo img { height: 45px; }
+.footer-brand p { color: rgba(255, 255, 255, 0.7); font-size: 14px; line-height: 1.7; margin: 0; }
+.footer-column h4 {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.footer-column ul { list-style: none; padding: 0; margin: 0; }
+.footer-column li { margin-bottom: 12px; }
+.footer-column a,
+.footer-bottom a {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+.footer-column a:hover,
+.footer-bottom a:hover { color: #f78677; }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+}
+.footer-bottom a { font-size: 13px; color: rgba(255, 255, 255, 0.5); }
+.footer-legal { display: flex; gap: 25px; }
+
+@media (max-width: 992px) {
+  .footer-main { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .footer-brand { grid-column: span 2; max-width: 100%; }
+}
+@media (max-width: 600px) {
+  .site-footer { padding-top: 40px; }
+  .site-footer .container { padding: 0 16px; }
+  .footer-main { grid-template-columns: 1fr; gap: 35px; text-align: center; }
+  .footer-brand { grid-column: span 1; }
+  .footer-bottom { flex-direction: column; gap: 15px; text-align: center; }
+  .footer-legal { flex-wrap: wrap; justify-content: center; gap: 15px; }
+}

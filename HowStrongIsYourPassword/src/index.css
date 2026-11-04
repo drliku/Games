@@ -1,0 +1,177 @@
+@import 'tailwindcss';
+
+/*
+ * The Brain Maze look: white ground, navy ink, coral accent (taken from the
+ * logo), the squared "Brain" face for headings and labels.
+ * Layout: one centred column (max ~1000px), each section a single card.
+ */
+@font-face {
+  font-family: 'Brain';
+  src: url('./assets/fonts/Brain.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme static {
+  --color-paper: #ffffff;
+  --color-mist: #f5f6fa;
+  --color-line: #e3e6ee;
+  --color-line-strong: #c9cfdd;
+  --color-navy: #243056;
+  --color-navy-deep: #1a2343;
+  --color-muted: #5a6484;
+  --color-faint: #8b93ad;
+  --color-coral: #f37064;
+  --color-coral-ink: #c4453a;
+  --color-coral-soft: #fdeceb;
+
+  /* strength scale (fill colours; text uses the *-ink variants) */
+  --color-s0: #e5484d;
+  --color-s0-ink: #c42a30;
+  --color-s1: #f2994a;
+  --color-s1-ink: #b05a0c;
+  --color-s2: #f2c94c;
+  --color-s2-ink: #8f6b00;
+  --color-s3: #2bb5a0;
+  --color-s3-ink: #0f7a6a;
+  --color-s4: #27ae60;
+  --color-s4-ink: #1b7a43;
+
+  --font-display: 'Brain', 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-sans: 'Barlow', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background: var(--color-paper);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--color-paper);
+    color: var(--color-navy);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-transform: uppercase;
+    text-wrap: balance;
+    letter-spacing: 0.01em;
+    line-height: 1;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: rgb(243 112 100 / 0.25);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-navy);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  button {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+@layer components {
+  .label {
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    line-height: 1.1;
+  }
+
+  .card {
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.875rem;
+    padding: 0 1.125rem;
+    border-radius: 0.625rem;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s,
+      transform 0.15s;
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .btn-primary {
+    background: var(--color-coral);
+    color: var(--color-navy-deep);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: #f5867b;
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-paper);
+    color: var(--color-navy);
+  }
+
+  .btn-ghost:hover:not(:disabled) {
+    border-color: var(--color-navy);
+  }
+
+  .mono-secret {
+    font-family: var(--font-mono);
+    font-variant-ligatures: none;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

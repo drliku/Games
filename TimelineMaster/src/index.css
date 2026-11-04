@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Brain";
+  src: url("./assets/fonts/Brain.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+/* The Brain Maze brand: coral wordmark, deep navy brain mark */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Brain", "Arial Narrow", "Inter", sans-serif;
+  --color-coral: #f37264;
+  --color-coral-deep: #e2574a;
+  --color-navy: #232f5c;
+  --color-ink: #121833;
+  --color-right: #22c55e;
+  --color-wrong: #ef4444;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background: var(--color-ink);
+  color: white;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-display {
+  letter-spacing: 0.02em;
+  font-weight: 400;
+}
+
+.text-shadow {
+  text-shadow: 0 2px 18px rgb(0 0 0 / 0.55);
+}

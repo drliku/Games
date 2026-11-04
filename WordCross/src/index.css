@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* "Brain" display font: squared, soft-cornered lettering matching The Brain Maze logo. */
+  --font-display: "Oxanium", "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --color-coral: #f37064;
+  --color-brand-navy: #243056;
+}
+
+/* Default theme: The Brain Maze — coral on deep navy, navy lettering on coral. */
+:root {
+  --a1: #f37064; /* logo coral */
+  --a2: #f68b74;
+  --a1-soft: rgb(243 112 100 / 0.16);
+  --a2-soft: rgb(36 48 86 / 0.55);
+  --glow: rgb(243 112 100 / 0.45);
+  --on-accent: #243056; /* logo navy */
+  --bg: #131a33;
+  --panel: #18213f;
+  --surface-1: #283563;
+  --surface-2: #1e2850;
+  --good: #34d399;
+  color-scheme: dark;
+}
+:root[data-theme="indigo"],
+:root[data-theme="ocean"],
+:root[data-theme="aurora"] {
+  --on-accent: #ffffff;
+  --bg: #0f172a;
+  --panel: #0f172a;
+  --surface-1: #334155;
+  --surface-2: #1e293b;
+}
+:root[data-theme="indigo"] {
+  --a1: #60a5fa;
+  --a2: #a78bfa;
+  --a1-soft: rgb(96 165 250 / 0.18);
+  --a2-soft: rgb(167 139 250 / 0.18);
+  --glow: rgb(129 140 248 / 0.45);
+}
+:root[data-theme="ocean"] {
+  --a1: #38bdf8;
+  --a2: #2dd4bf;
+  --a1-soft: rgb(56 189 248 / 0.18);
+  --a2-soft: rgb(45 212 191 / 0.18);
+  --glow: rgb(45 212 191 / 0.4);
+}
+:root[data-theme="aurora"] {
+  --a1: #c084fc;
+  --a2: #f472b6;
+  --a1-soft: rgb(192 132 252 / 0.18);
+  --a2-soft: rgb(244 114 182 / 0.18);
+  --glow: rgb(232 121 249 / 0.4);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #f8fafc;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+.app-bg {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, var(--a1-soft), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 110%, var(--a2-soft), transparent 70%),
+    var(--bg);
+}
+
+h1,
+h2,
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Unlayered, so these beat Tailwind's text-white utility on accent surfaces. */
+.accent-grad {
+  background-image: linear-gradient(135deg, var(--a1), var(--a2));
+  color: var(--on-accent);
+}
+.accent-text {
+  background-image: linear-gradient(135deg, var(--a1), var(--a2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.tile-idle {
+  background-image: linear-gradient(160deg, var(--surface-1), var(--surface-2));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 4px 10px rgb(0 0 0 / 0.35);
+}
+.cell-empty {
+  background-image: linear-gradient(160deg, var(--surface-2), var(--panel));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.05),
+    0 2px 4px rgb(0 0 0 / 0.35);
+}
+.cell-filled {
+  background-image: linear-gradient(150deg, var(--a1), var(--a2));
+  color: var(--on-accent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 3px 8px rgb(0 0 0 / 0.3);
+}
+.glow {
+  box-shadow: 0 0 0 3px rgb(255 255 255 / 0.12), 0 0 22px var(--glow);
+}
+
+/* Focus ring that works on dark backgrounds. */
+:focus-visible {
+  outline: 3px solid var(--a1);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

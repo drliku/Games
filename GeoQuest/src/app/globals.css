@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+/* Brand: The Brain Maze — coral #F37064 and navy #243056, display type set in "Brain". */
+@font-face {
+  font-family: "Brain";
+  src: url("/fonts/Brain.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Theme tokens ─────────────────────────────────────────
+   Deep navy is the default; [data-theme="light"] on <html> switches. */
+:root {
+  --bg: #121a33;
+  --bg-2: #172042;
+  --surface: #1c2750;
+  --surface-2: #26335f;
+  --border: rgb(243 112 100 / 0.16);
+  --fg: #fff3f0;
+  --muted: #aeb5d2;
+  --accent: #f37064; /* coral (logo) */
+  --accent-2: #ff9e8a; /* peach */
+  --accent-3: #e2554b; /* deep coral */
+  --navy: #243056; /* navy (logo) */
+  --good: #34d399;
+  --bad: #ff4d6d;
+  --glow: rgb(243 112 100 / 0.3);
+
+  --map-ocean: #16204a;
+  --map-land: #2c3a6c;
+  --map-stroke: #121a33;
+  --map-hover: #475a9c;
+  --map-highlight: #f37064;
+  --map-correct: #34d399;
+  --map-wrong: #ff4d6d;
+  --map-graticule: rgb(243 112 100 / 0.07);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #fff6f3;
+  --bg-2: #ffe9e4;
+  --surface: #ffffff;
+  --surface-2: #fff0ec;
+  --border: rgb(36 48 86 / 0.13);
+  --fg: #243056;
+  --muted: #5e6789;
+  --accent: #e9604f;
+  --accent-2: #f5896f;
+  --accent-3: #d24c42;
+  --navy: #243056;
+  --good: #0f9f6e;
+  --bad: #d61f45;
+  --glow: rgb(233 96 79 / 0.2);
+
+  --map-ocean: #dfe5f4;
+  --map-land: #ffffff;
+  --map-stroke: #8f9bc4;
+  --map-hover: #ffd3ca;
+  --map-highlight: #f37064;
+  --map-correct: #0f9f6e;
+  --map-wrong: #d61f45;
+  --map-graticule: rgb(36 48 86 / 0.07);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-3: var(--accent-3);
+  --color-navy: var(--navy);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Brain", var(--font-sora), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  background:
+    radial-gradient(1100px 560px at 8% -12%, rgb(243 112 100 / 0.16), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgb(84 104 180 / 0.22), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--fg);
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+[data-theme="light"] body {
+  background:
+    radial-gradient(1100px 560px at 8% -12%, rgb(243 112 100 / 0.14), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgb(36 48 86 / 0.08), transparent 60%),
+    var(--bg);
+}
+
+/* The Brain font has one weight and is used in capitals, like the logo. */
+.font-display {
+  font-weight: 400 !important;
+  font-synthesis: none;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Logo-style rule: a thick coral bar, as in "—— MAZE". */
+.brand-rule {
+  display: inline-block;
+  height: 0.16em;
+  width: 2.4em;
+  border-radius: 999px;
+  background: var(--accent);
+  vertical-align: middle;
+}
+
+::selection {
+  background: rgb(243 112 100 / 0.35);
+}
+
+/* Flag images from the flag-icons package */
+.flag-frame .fi {
+  display: block;
+  width: 100%;
+  height: 100%;
+  line-height: 1;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Map styling */
+.geo-country {
+  fill: var(--map-land);
+  stroke: var(--map-stroke);
+  stroke-width: 0.5;
+  vector-effect: non-scaling-stroke;
+  transition: fill 160ms ease;
+}
+.geo-interactive .geo-country {
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .geo-interactive .geo-country:hover {
+    fill: var(--map-hover);
+  }
+}
+.geo-country.is-highlight {
+  fill: var(--map-highlight);
+}
+.geo-country.is-correct {
+  fill: var(--map-correct);
+}
+.geo-country.is-wrong {
+  fill: var(--map-wrong);
+}
+.geo-country.is-selected {
+  fill: var(--accent-3);
+}
+
+.shine {
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.08) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: shine 1.6s linear infinite;
+}
+@keyframes shine {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

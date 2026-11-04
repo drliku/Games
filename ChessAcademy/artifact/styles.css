@@ -1,0 +1,21 @@
+@import "../src/app/globals.css";
+@source "../src";
+@source "./";
+
+/* Fonts: Next.js loads these via next/font; here they're declared directly. */
+@font-face {
+  font-family: "Brain";
+  src: url("../src/app/fonts/Brain.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --font-brain: "Brain";
+  --font-manrope: "Manrope";
+}
+
+/* The artifact host pads :root by the safe-area insets; keep it. */
+body {
+  min-height: 100%;
+}
