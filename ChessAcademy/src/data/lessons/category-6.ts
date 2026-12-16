@@ -21,9 +21,9 @@ export const CATEGORY_6_SLOTS: LessonSlot[] = [
   ["c6-13-converting", "Converting Material Advantages", "playable"],
   ["c6-15-endgame-review", "Endgame Review", "playable"],
   ["c6-16-endgame-challenge", "Endgame Challenge", "playable"],
-  ["c6-09-queen-vs-pawn", "Queen Against Pawn", "upcoming"],
-  ["c6-12-endgame-calculation", "Endgame Calculation", "upcoming"],
-  ["c6-14-fortress", "Fortresses", "upcoming"],
+  ["c6-09-queen-vs-pawn", "Queen Against Pawn", "playable"],
+  ["c6-12-endgame-calculation", "Endgame Calculation", "playable"],
+  ["c6-14-fortress", "Fortresses", "playable"],
 ].map(([id, title, status], i) => ({ id, categoryId: CATEGORY_ID, order: i + 1, title, status: status as LessonSlot["status"] }));
 
 /* ------------------------------------------------------------------ */
