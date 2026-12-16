@@ -14,7 +14,9 @@ import { sanitizeProgress } from "@/lib/storage/sanitize";
 import { getAllSlots, getLearningPath } from "@/data/lessons";
 
 const ids = getLearningPath().map((l) => l.id);
-const upcoming = getAllSlots().find((s) => s.status === "upcoming")!.id;
+// Every planned lesson is written now, so fall back to an id with no slot or content.
+// Both must be reported as "upcoming" and never unlock.
+const upcoming = getAllSlots().find((s) => s.status === "upcoming")?.id ?? "not-yet-written";
 
 describe("unlocking", () => {
   it("only lesson 1 is open at the start", () => {
