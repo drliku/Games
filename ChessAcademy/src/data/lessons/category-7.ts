@@ -1,6 +1,7 @@
 import type { Lesson } from "@/types/lesson";
 import type { LessonSlot } from "@/types/curriculum";
 import { CATEGORY_7_PART_2 } from "./category-7-part2";
+import { CATEGORY_7_PART_3 } from "./category-7-part3";
 
 const CATEGORY_ID = "advanced-tactics";
 const base = { categoryId: CATEGORY_ID, difficulty: "Advanced" as const, xpReward: 10 };
@@ -357,4 +358,4 @@ const candidates: Lesson = {
   ],
 };
 
-export const CATEGORY_7_LESSONS: Lesson[] = [queenPin, deflection, decoy, trees, candidates, ...CATEGORY_7_PART_2];
+export const CATEGORY_7_LESSONS: Lesson[] = [queenPin, deflection, decoy, trees, candidates, ...CATEGORY_7_PART_2, ...CATEGORY_7_PART_3];

@@ -2,6 +2,7 @@ import type { Lesson } from "@/types/lesson";
 import type { LessonSlot } from "@/types/curriculum";
 import { CATEGORY_6_PART_2 } from "./category-6-part2";
 import { CATEGORY_6_PART_3 } from "./category-6-part3";
+import { CATEGORY_6_PART_4 } from "./category-6-part4";
 
 const CATEGORY_ID = "endgames";
 const base = { categoryId: CATEGORY_ID, difficulty: "Intermediate+" as const, xpReward: 10 };
@@ -387,4 +388,4 @@ const philidor: Lesson = {
   ],
 };
 
-export const CATEGORY_6_LESSONS: Lesson[] = [square, opposition, passed, rookEndings, lucena, philidor, ...CATEGORY_6_PART_2, ...CATEGORY_6_PART_3];
+export const CATEGORY_6_LESSONS: Lesson[] = [square, opposition, passed, rookEndings, lucena, philidor, ...CATEGORY_6_PART_2, ...CATEGORY_6_PART_3, ...CATEGORY_6_PART_4];
