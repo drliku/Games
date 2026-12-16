@@ -339,6 +339,7 @@ const openings: Lesson = {
       id: "compensation",
       title: "What does Black get?",
       body: ["Black is a pawn down. But White's queenside pieces, the knight on b1 and the bishop on c1, are still at home."],
+      board: { fen: "r1bq1rk1/4bppp/p1p5/1p1nR3/8/1BP5/PP1P1PPP/RNBQ2K1 w - - 0 12", mode: "game", highlights: [{ squares: ["b1", "c1"], tone: "focus" }] },
       question: "What does Black get for the pawn in the Marshall Attack?",
       options: [
         { id: "attack", label: "Fast development and attacking chances against White's king" },
@@ -395,6 +396,7 @@ const openings: Lesson = {
       id: "skewer",
       title: "If White takes the knight",
       body: ["Suppose White answers 8.Rxg1. White's king on e2 and queen on d1 now stand on one diagonal."],
+      board: { fen: "rnbqk1nr/ppp2ppp/8/4P3/1BP5/8/PP2K1PP/RN1Q1BR1 b kq - 0 8", mode: "game", highlights: [{ squares: ["e2", "d1"], tone: "focus" }] },
       question: "How does Black punish 8.Rxg1?",
       options: [
         { id: "bg4", label: "8...Bg4+, skewering the king and queen" },
