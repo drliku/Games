@@ -93,6 +93,7 @@ const breakthrough: Lesson = {
       id: "other-capture",
       title: "The other capture",
       body: ["After 1.b6, Black could take with the a-pawn instead: 1...axb6."],
+      board: { fen: "6k1/1pp5/1p6/P1P5/8/8/8/6K1 w - - 0 2", mode: "game" },
       question: "How does White break through after 1...axb6?",
       options: [
         { id: "c6", label: "2.c6!, and after 2...bxc6 the a-pawn runs: 3.a6" },

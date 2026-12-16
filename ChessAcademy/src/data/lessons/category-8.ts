@@ -433,6 +433,7 @@ const outposts: Lesson = {
       id: "why",
       title: "Why it's so strong",
       body: ["Compare White's knight with Black's bishop."],
+      board: { fen: "5k2/1p2bppp/3p4/2pNp3/2P1P3/8/PP3PPP/6K1 b - - 3 2", mode: "game", highlights: [{ squares: ["d5"], tone: "focus" }, { squares: ["e7"], tone: "focus" }] },
       question: "Why is the knight on d5 better than Black's bishop on e7?",
       options: [
         { id: "both", label: "No pawn can drive it away, and the bishop is blocked by its own dark-square pawns" },
