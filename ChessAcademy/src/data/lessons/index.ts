@@ -8,13 +8,16 @@ import { CATEGORY_4_LESSONS, CATEGORY_4_SLOTS } from "./category-4";
 import { CATEGORY_5_LESSONS, CATEGORY_5_SLOTS } from "./category-5";
 import { CATEGORY_6_LESSONS, CATEGORY_6_SLOTS } from "./category-6";
 import { CATEGORY_7_LESSONS, CATEGORY_7_SLOTS } from "./category-7";
+import { CATEGORY_8_LESSONS, CATEGORY_8_SLOTS } from "./category-8";
+import { CATEGORY_9_LESSONS, CATEGORY_9_SLOTS } from "./category-9";
+import { CATEGORY_10_LESSONS, CATEGORY_10_SLOTS } from "./category-10";
 
 /**
  * Registry of authored lesson content and roadmap slots.
  * To add lessons: write their content in the category file, flip the slot's
  * status to "playable", and add the lesson to that category's lesson array.
  */
-const LESSONS: Lesson[] = [...CATEGORY_1_LESSONS, ...CATEGORY_2_LESSONS, ...CATEGORY_3_LESSONS, ...CATEGORY_4_LESSONS, ...CATEGORY_5_LESSONS, ...CATEGORY_6_LESSONS, ...CATEGORY_7_LESSONS];
+const LESSONS: Lesson[] = [...CATEGORY_1_LESSONS, ...CATEGORY_2_LESSONS, ...CATEGORY_3_LESSONS, ...CATEGORY_4_LESSONS, ...CATEGORY_5_LESSONS, ...CATEGORY_6_LESSONS, ...CATEGORY_7_LESSONS, ...CATEGORY_8_LESSONS, ...CATEGORY_9_LESSONS, ...CATEGORY_10_LESSONS];
 
 const SLOTS_BY_CATEGORY: Record<string, LessonSlot[]> = {
   "first-steps": CATEGORY_1_SLOTS,
@@ -24,6 +27,9 @@ const SLOTS_BY_CATEGORY: Record<string, LessonSlot[]> = {
   middlegame: CATEGORY_5_SLOTS,
   endgames: CATEGORY_6_SLOTS,
   "advanced-tactics": CATEGORY_7_SLOTS,
+  "positional-mastery": CATEGORY_8_SLOTS,
+  tournament: CATEGORY_9_SLOTS,
+  "master-challenge": CATEGORY_10_SLOTS,
 };
 
 const LESSON_MAP = new Map(LESSONS.map((l) => [l.id, l]));

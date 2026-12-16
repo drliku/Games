@@ -1,6 +1,7 @@
 import type { Lesson } from "@/types/lesson";
 import type { LessonSlot } from "@/types/curriculum";
 import { CATEGORY_7_PART_2 } from "./category-7-part2";
+import { CATEGORY_7_PART_3 } from "./category-7-part3";
 
 const CATEGORY_ID = "advanced-tactics";
 const base = { categoryId: CATEGORY_ID, difficulty: "Advanced" as const, xpReward: 10 };
@@ -16,10 +17,10 @@ export const CATEGORY_7_SLOTS: LessonSlot[] = [
   ["c7-08-advanced-forks", "Advanced Forks", "playable"],
   ["c7-09-multi-move", "Multi-Move Combinations", "playable"],
   ["c7-10-calculation-practice", "Calculation Practice", "playable"],
-  ["c7-11-interference", "Interference", "upcoming"],
-  ["c7-12-x-ray", "X-Ray Attacks", "upcoming"],
-  ["c7-13-desperado", "Desperado Pieces", "upcoming"],
-  ["c7-14-tactics-exam", "Advanced Tactics Exam", "upcoming"],
+  ["c7-11-interference", "Interference", "playable"],
+  ["c7-12-x-ray", "X-Ray Attacks", "playable"],
+  ["c7-13-desperado", "Desperado Pieces", "playable"],
+  ["c7-14-tactics-exam", "Advanced Tactics Exam", "playable"],
 ].map(([id, title, status], i) => ({ id, categoryId: CATEGORY_ID, order: i + 1, title, status: status as LessonSlot["status"] }));
 
 const QUEEN_PIN = "4k3/pp3ppp/8/4q3/8/8/PP3K2/R7 w - - 0 1";
@@ -357,4 +358,4 @@ const candidates: Lesson = {
   ],
 };
 
-export const CATEGORY_7_LESSONS: Lesson[] = [queenPin, deflection, decoy, trees, candidates, ...CATEGORY_7_PART_2];
+export const CATEGORY_7_LESSONS: Lesson[] = [queenPin, deflection, decoy, trees, candidates, ...CATEGORY_7_PART_2, ...CATEGORY_7_PART_3];

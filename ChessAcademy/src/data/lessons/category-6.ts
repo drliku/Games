@@ -2,6 +2,7 @@ import type { Lesson } from "@/types/lesson";
 import type { LessonSlot } from "@/types/curriculum";
 import { CATEGORY_6_PART_2 } from "./category-6-part2";
 import { CATEGORY_6_PART_3 } from "./category-6-part3";
+import { CATEGORY_6_PART_4 } from "./category-6-part4";
 
 const CATEGORY_ID = "endgames";
 const base = { categoryId: CATEGORY_ID, difficulty: "Intermediate+" as const, xpReward: 10 };
@@ -20,9 +21,9 @@ export const CATEGORY_6_SLOTS: LessonSlot[] = [
   ["c6-13-converting", "Converting Material Advantages", "playable"],
   ["c6-15-endgame-review", "Endgame Review", "playable"],
   ["c6-16-endgame-challenge", "Endgame Challenge", "playable"],
-  ["c6-09-queen-vs-pawn", "Queen Against Pawn", "upcoming"],
-  ["c6-12-endgame-calculation", "Endgame Calculation", "upcoming"],
-  ["c6-14-fortress", "Fortresses", "upcoming"],
+  ["c6-09-queen-vs-pawn", "Queen Against Pawn", "playable"],
+  ["c6-12-endgame-calculation", "Endgame Calculation", "playable"],
+  ["c6-14-fortress", "Fortresses", "playable"],
 ].map(([id, title, status], i) => ({ id, categoryId: CATEGORY_ID, order: i + 1, title, status: status as LessonSlot["status"] }));
 
 /* ------------------------------------------------------------------ */
@@ -387,4 +388,4 @@ const philidor: Lesson = {
   ],
 };
 
-export const CATEGORY_6_LESSONS: Lesson[] = [square, opposition, passed, rookEndings, lucena, philidor, ...CATEGORY_6_PART_2, ...CATEGORY_6_PART_3];
+export const CATEGORY_6_LESSONS: Lesson[] = [square, opposition, passed, rookEndings, lucena, philidor, ...CATEGORY_6_PART_2, ...CATEGORY_6_PART_3, ...CATEGORY_6_PART_4];
